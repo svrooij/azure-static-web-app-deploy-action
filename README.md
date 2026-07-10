@@ -11,6 +11,14 @@ No official [Azure Static Web Apps Action](https://github.com/marketplace/action
 - 🔑 Supports both federated credentials (recommended) and deployment token (why?)
 - 📦 Installs and uses the [SWA CLI](https://github.com/Azure/static-web-apps-cli)
 
+## 🔑 Authentication
+
+You can authenticate using either:
+
+- **[Federated credentials](#️-usage-federated-credentials)** (recommended): Provide `tenant_id`, `client_id`, and `static_web_app_name`.
+- **[Deployment token](#️-usage-token)**: Provide `azure_static_web_apps_api_token`.
+
+
 ## 🛠️ Usage federated credentials
 
 ```yaml
@@ -20,11 +28,26 @@ No official [Azure Static Web Apps Action](https://github.com/marketplace/action
     tenant_id: ${{ secrets.AZURE_TENANT_ID }}                # Required for federated credentials
     client_id: ${{ secrets.AZURE_CLIENT_ID }}                # Required for federated credentials
     static_web_app_name: <your-swa-name>                     # Required for federated credentials
+    subscription_id: ${{ secrets.AZURE_TENANT_ID }}          # Optional, but suggested for federated credentials
     app_location: '.'                                        # Optional, default '.'
     api_location: ''                                         # Optional, default ''
     swa_environment: 'production'                            # Optional, default 'production'
     swa_config_directory: ''                                 # Optional, default ''
 ```
+
+### 📥 Inputs federated credentials
+
+| Name                           | Description                                                      | Required | Default      |
+|--------------------------------|------------------------------------------------------------------|----------|--------------|
+| `tenant_id`                    | The Azure Tenant ID                                              | Yes      | `''`         |
+| `client_id`                    | The Azure Client ID                                              | Yes      | `''`         |
+| `static_web_app_name`          | The name of the Azure Static Web App                             | Yes      | `''`         |
+| `subscription_id`              | The Azure Subscription ID                                        | No       | `''`         |
+| `app_location`                 | The location of the app to deploy (relative path)                | No       | `'.'`        |
+| `api_location`                 | The location of the API to deploy (relative path)                | No       | `''`         |
+| `swa_environment`              | The environment to deploy to                                     | No       | `'production'`|
+| `swa_config_directory`         | Folder containing the `staticwebapp.config.json` file            | No       | `''`|
+
 
 ## 🛠️ Usage token
 
@@ -42,21 +65,11 @@ No official [Azure Static Web Apps Action](https://github.com/marketplace/action
     swa_config_directory: ''                                 # Optional, default ''
 ```
 
-## 🔑 Authentication
-
-You can authenticate using either:
-
-- **Federated credentials** (recommended): Provide `tenant_id`, `client_id`, and `static_web_app_name`.
-- **Deployment token**: Provide `azure_static_web_apps_api_token`.
-
-## 📥 Inputs
+### 📥 Inputs token
 
 | Name                           | Description                                                      | Required | Default      |
 |--------------------------------|------------------------------------------------------------------|----------|--------------|
-| `tenant_id`                    | The Azure tenant ID                                              | No       | `''`         |
-| `client_id`                    | The Azure client ID                                              | No       | `''`         |
-| `static_web_app_name`          | The name of the Azure Static Web App                             | No       | `''`         |
-| `azure_static_web_apps_api_token` | The API token for Azure Static Web Apps                       | No       | `''`         |
+| `azure_static_web_apps_api_token` | The API token for Azure Static Web Apps                       | Yes      | `''`         |
 | `app_location`                 | The location of the app to deploy (relative path)                | No       | `'.'`        |
 | `api_location`                 | The location of the API to deploy (relative path)                | No       | `''`         |
 | `swa_environment`              | The environment to deploy to                                     | No       | `'production'`|
@@ -84,6 +97,7 @@ jobs:
         with:
           tenant_id: ${{ secrets.AZURE_TENANT_ID }} # be sure to set this secret in your repository settings
           client_id: ${{ secrets.AZURE_CLIENT_ID }} # be sure to set this secret in your repository settings
+          subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} # be sure to set this secret in your repository settings, optional but recommended
           static_web_app_name: <your-swa-name>
           app_location: '.'
           api_location: ''
@@ -96,8 +110,28 @@ jobs:
 
 [MIT](LICENSE)
 
+Copyright (c) 2025 Stephan van Rooij
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ---
 
 ## 💬 Feedback
 
-Feel free to open issues or pull requests to improve this action!
+Feel free to open [issues](https://github.com/svrooij/azure-static-web-app-deploy-action/issues) or [pull requests](https://github.com/svrooij/azure-static-web-app-deploy-action/pulls) to improve this action!
