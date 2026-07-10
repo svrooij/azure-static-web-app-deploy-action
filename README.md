@@ -91,7 +91,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Deploy to Azure Static Web Apps 🚀
         uses: svrooij/azure-static-web-app-deploy-action@main # Replace 'main' with a specific tag for security reasons
         with:
