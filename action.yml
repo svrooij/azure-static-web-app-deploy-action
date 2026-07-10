@@ -77,7 +77,7 @@ runs:
         $apiToken = "${{ inputs.azure_static_web_apps_api_token }}"
         Add-Content -Path $env:GITHUB_ENV -Value "SWA_CLI_DEPLOYMENT_TOKEN=$apiToken"
         Write-Host "::add-mask::$apiToken"
-        Write-Host: "::notice title=Federated credentials preferred::You are using a token provided as input, but using federated credentials is preferred for security reasons."
+        Write-Host "::notice title=Federated credentials preferred::You are using a token provided as input, but using federated credentials is preferred for security reasons."
         
     - name: 🚀 Deploy to Azure Static Web Apps
       id: swa_deploy
