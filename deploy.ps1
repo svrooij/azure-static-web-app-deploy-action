@@ -72,13 +72,23 @@ BEGIN {
     
     # This should execute the command and capture the swaOutput in $output variable
     Invoke-Expression $swaCommand | Tee-Object -Variable swaOutput
-    
-    if ($swaOutput -match "Project deployed to (https?://[^\s]+)") {
+
+    # External executables set $LASTEXITCODE on failure but do NOT throw exceptions,
+    # so the try/catch above would NOT catch a failed `swa deploy`. Check explicitly.
+    if ($LASTEXITCODE -ne 0) {
+      Write-Host "::error title=Deployment failed::SWA CLI exited with code $LASTEXITCODE ❌"
+      Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "## Static Web App Deployment`n`n❌ Deployment failed (SWA CLI exit code: $LASTEXITCODE)`n"
+      exit $LASTEXITCODE
+    }
+
+    # Join the captured output lines into a single string so that -match sets $matches correctly.
+    $swaOutputString = $swaOutput -join "`n"
+    if ($swaOutputString -match "Project deployed to (https?://[^\s]+)") {
       $url = $matches[1]
       Write-Host "✅ Deployment URL: $url"
       Add-Content -Path $env:GITHUB_OUTPUT -Value "deployment_url=$url"
       Write-Host "::set-output name=deployment-url::$url"
-      Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "## Static web app deployment`n`n✅ Deployment URL: [$url]($url)`n"
+      Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "## Static Web App Deployment`n`n✅ Deployment URL: [$url]($url)`n"
     } else {
       try {
         $info = Invoke-RestMethod -Uri "https://content-am2.infrastructure.6.azurestaticapps.net/api/upload/validateapitoken?apiVersion=v1&deploymentCorrelationId=$(New-Guid)" `
