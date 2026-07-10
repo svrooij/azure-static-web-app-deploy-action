@@ -6,11 +6,15 @@ branding:
   color: "blue"
 inputs:
   tenant_id:
-    description: The Azure tenant ID
+    description: The Azure Tenant ID
     required: false
     default: ''
   client_id:
-    description: The Azure client ID
+    description: The Azure Client ID
+    required: false
+    default: ''
+  subscription_id:
+    description: The Azure Subscription ID
     required: false
     default: ''
   static_web_app_name:
@@ -56,11 +60,12 @@ runs:
         exit 1
     - name: 🔑 Sign in to Entra ID
       if: inputs.tenant_id != '' && inputs.client_id != ''
-      uses: azure/login@v2
+      uses: azure/login@v3
       with:
         client-id: ${{ inputs.client_id }}
         tenant-id: ${{ inputs.tenant_id }}
-        allow-no-subscriptions: true
+        subscription-id: ${{ inputs.subscription_id }}
+        allow-no-subscriptions: ${{ inputs.subscription_id == '' }}
     - name: 🔑 Load deployment token
       if: inputs.tenant_id != '' && inputs.client_id != '' && inputs.static_web_app_name != ''
       shell: pwsh
