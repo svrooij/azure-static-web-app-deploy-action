@@ -7,6 +7,10 @@ param (
 
   [Parameter(Mandatory = $false, HelpMessage = "Path to API files to deploy")]
   [string]$ApiLocation = $null,
+  [Parameter(Mandatory = $false, HelpMessage = "Language/runtime for the API (e.g. node, python, dotnetisolated)")]
+  [string]$ApiLanguage = $null,
+  [Parameter(Mandatory = $false, HelpMessage = "Version of the API language/runtime (e.g. 20 for Node 20)")]
+  [string]$ApiVersion = $null,
   [Parameter(Mandatory = $false, HelpMessage = "Directory that contains the staticwebapp.config.json file")]
   [string]$ConfigDirectory = $null,
   [Parameter(Mandatory = $false, HelpMessage = "If the action is running in debug mode")]
@@ -46,6 +50,14 @@ BEGIN {
 
   if ($ApiLocation) {
     $cliParameters["api-location"] = $ApiLocation
+  }
+
+  if ($ApiLanguage) {
+    $cliParameters["api-language"] = $ApiLanguage
+  }
+
+  if ($ApiVersion) {
+    $cliParameters["api-version"] = $ApiVersion
   }
 
   if ($ConfigDirectory) {
