@@ -54,7 +54,7 @@ inputs:
 outputs:
   deployment_url:
     description: "The original URL of the Azure Static Web App"
-    value: ${{ steps.swa.outputs.deployment_url }}
+    value: ${{ steps.swa_deploy.outputs.deployment_url }}
 
 runs:
   using: "composite"
@@ -75,26 +75,30 @@ runs:
         subscription-id: ${{ inputs.subscription_id }}
         allow-no-subscriptions: ${{ inputs.subscription_id == '' }}
     - name: 🔑 Load deployment token
+      id: load_token
       if: inputs.tenant_id != '' && inputs.client_id != '' && inputs.static_web_app_name != ''
       shell: pwsh
       run: |
         $secretInfo = (az staticwebapp secrets list --name ${{ inputs.static_web_app_name }}) | ConvertFrom-Json
         $apiToken = $($secretInfo.properties.apiKey)
-        Add-Content -Path $env:GITHUB_ENV -Value "SWA_CLI_DEPLOYMENT_TOKEN=$apiToken"
         Write-Host "::add-mask::$apiToken"
+        Add-Content -Path $env:GITHUB_OUTPUT -Value "deployment_token=$apiToken"
 
     - name: 🔑 Set token from input
+      id: set_token
       if: inputs.azure_static_web_apps_api_token != ''
       shell: pwsh
       run: |
         $apiToken = "${{ inputs.azure_static_web_apps_api_token }}"
-        Add-Content -Path $env:GITHUB_ENV -Value "SWA_CLI_DEPLOYMENT_TOKEN=$apiToken"
         Write-Host "::add-mask::$apiToken"
+        Add-Content -Path $env:GITHUB_OUTPUT -Value "deployment_token=$apiToken"
         Write-Host "::notice title=Federated credentials preferred::You are using a token provided as input, but using federated credentials is preferred for security reasons."
         
     - name: 🚀 Deploy to Azure Static Web Apps
       id: swa_deploy
       shell: pwsh
+      env:
+        SWA_CLI_DEPLOYMENT_TOKEN: ${{ steps.load_token.outputs.deployment_token }}${{ steps.set_token.outputs.deployment_token }}
       run: |
         ${{ github.action_path }}\deploy.ps1 `
           -AppLocation '${{ inputs.app_location }}' `

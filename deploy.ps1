@@ -53,6 +53,12 @@ BEGIN {
   }
 
   if ($ApiLanguage) {
+    # The SWA CLI requires "dotnetisolated" (no hyphen). Normalize the common
+    # mis-spelling "dotnet-isolated" so both forms are accepted.
+    if ($ApiLanguage -eq "dotnet-isolated") {
+      Write-Host "::warning title=api_language normalized::The value 'dotnet-isolated' is not recognized by the SWA CLI. Automatically correcting to 'dotnetisolated'."
+      $ApiLanguage = "dotnetisolated"
+    }
     $cliParameters["api-language"] = $ApiLanguage
   }
 
@@ -99,7 +105,6 @@ BEGIN {
       $url = $matches[1]
       Write-Host "✅ Deployment URL: $url"
       Add-Content -Path $env:GITHUB_OUTPUT -Value "deployment_url=$url"
-      Write-Host "::set-output name=deployment-url::$url"
       Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "## Static Web App Deployment`n`n✅ Deployment URL: [$url]($url)`n"
     } else {
       try {
@@ -111,6 +116,9 @@ BEGIN {
             Authorization = "token $env:SWA_CLI_DEPLOYMENT_TOKEN"
           }
         $url = $info.response.siteUrl
+        if ($url -and $url -notmatch "^https?://") {
+          $url = "https://$url"
+        }
         Write-Host "✅ Deployment URL from api: $url"
         Add-Content -Path $env:GITHUB_OUTPUT -Value "deployment_url=$url"
       } catch {
