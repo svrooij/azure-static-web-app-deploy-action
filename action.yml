@@ -34,6 +34,14 @@ inputs:
     description: The location of the API to deploy, relative to the root of the repository
     required: false
     default: ''
+  api_language:
+    description: The language/runtime for the API (e.g. node, python, dotnetisolated)
+    required: false
+    default: ''
+  api_version:
+    description: The version of the API language/runtime (e.g. 20 for Node 20)
+    required: false
+    default: ''
   swa_environment:
     description: The environment to deploy to.
     required: false
@@ -92,5 +100,7 @@ runs:
           -AppLocation '${{ inputs.app_location }}' `
           -Environment '${{ inputs.swa_environment }}' `
           -ApiLocation '${{ inputs.api_location }}' `
+          -ApiLanguage '${{ inputs.api_language }}' `
+          -ApiVersion '${{ inputs.api_version }}' `
           -ConfigDirectory '${{ inputs.swa_config_directory }}' `
           -IsDebug ('${{runner.debug}}' -eq '1')

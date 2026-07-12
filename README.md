@@ -31,6 +31,8 @@ You can authenticate using either:
     subscription_id: ${{ secrets.AZURE_TENANT_ID }}          # Optional, but suggested for federated credentials
     app_location: '.'                                        # Optional, default '.'
     api_location: ''                                         # Optional, default ''
+    api_language: ''                                         # Optional, e.g. 'node', 'python', 'dotnet-isolated'
+    api_version: ''                                          # Optional, e.g. '20' for Node 20
     swa_environment: 'production'                            # Optional, default 'production'
     swa_config_directory: ''                                 # Optional, default ''
 ```
@@ -45,6 +47,8 @@ You can authenticate using either:
 | `subscription_id`              | The Azure Subscription ID                                        | No       | `''`         |
 | `app_location`                 | The location of the app to deploy (relative path)                | No       | `'.'`        |
 | `api_location`                 | The location of the API to deploy (relative path)                | No       | `''`         |
+| `api_language`                 | The language/runtime for the API (e.g. `node`, `python`, `dotnet-isolated`) | No | `''` |
+| `api_version`                  | The version of the API language/runtime (e.g. `20` for Node 20)  | No       | `''`         |
 | `swa_environment`              | The environment to deploy to                                     | No       | `'production'`|
 | `swa_config_directory`         | Folder containing the `staticwebapp.config.json` file            | No       | `''`|
 
@@ -61,6 +65,8 @@ You can authenticate using either:
     azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }} # Required if not using federated credentials
     app_location: '.'                                        # Optional, default '.'
     api_location: ''                                         # Optional, default ''
+    api_language: ''                                         # Optional, e.g. 'node', 'python', 'dotnet-isolated'
+    api_version: ''                                          # Optional, e.g. '20' for Node 20
     swa_environment: 'production'                            # Optional, default 'production'
     swa_config_directory: ''                                 # Optional, default ''
 ```
@@ -72,6 +78,8 @@ You can authenticate using either:
 | `azure_static_web_apps_api_token` | The API token for Azure Static Web Apps                       | Yes      | `''`         |
 | `app_location`                 | The location of the app to deploy (relative path)                | No       | `'.'`        |
 | `api_location`                 | The location of the API to deploy (relative path)                | No       | `''`         |
+| `api_language`                 | The language/runtime for the API (e.g. `node`, `python`, `dotnet-isolated`) | No | `''` |
+| `api_version`                  | The version of the API language/runtime (e.g. `20` for Node 20)  | No       | `''`         |
 | `swa_environment`              | The environment to deploy to                                     | No       | `'production'`|
 | `swa_config_directory`         | Folder containing the `staticwebapp.config.json` file            | No       | `''`|
 
